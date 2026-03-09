@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ADRIÁN VALENTÍN | Actor & Director Audiovisual | Portafolio Profesional</title>
+    <title>ADRIÁN VALENTÍN | Actor & Director Audiovisual</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600&family=Inter:wght@100;200;300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
         
         :root { 
-            --gold: #C5A059; /* Un dorado más metálico y elegante */
-            --dark: #000000; /* Negro puro para máximo contraste */
+            --gold: #C5A059; 
+            --dark: #000000; 
             --gray-dark: #111111;
             --gray-light: #222222;
             --text-main: #FFFFFF;
-            --text-muted: #A1A1A1;
             --font-serif: 'Playfair Display', serif;
             --font-sans: 'Inter', sans-serif;
         }
@@ -26,24 +27,24 @@
             font-family: var(--font-sans); 
             overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+            margin: 0;
+            padding: 0;
         }
 
         h1, h2, h3, h4, .serif-font {
             font-family: var(--font-serif);
-            font-weight: 700;
         }
 
-        /* SCROLL REVEAL SUAVE */
+        /* SCROLL REVEAL WEB */
         .reveal { opacity: 0; transform: translateY(20px); transition: all 1s cubic-bezier(0.22, 1, 0.36, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
-        /* CINEMATIC CARDS PREMIUM */
+        /* CARDS WEB */
         .cinematic-card {
             background: var(--gray-dark);
-            border: 1px solid rgba(255, 255, 255, 0.03);
-            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.5s ease;
         }
-        
         .cinematic-card:hover {
             border-color: rgba(197, 160, 89, 0.4);
             background: var(--gray-light);
@@ -57,300 +58,407 @@
             margin: 5rem 0;
         }
 
-        /* FLOATING CALL BUTTON PREMIUM */
-        .fab-container {
-            position: fixed;
-            bottom: 2.5rem;
-            right: 2.5rem;
-            z-index: 100;
-        }
-
+        /* BOTONES MAGNÉTICOS WEB */
+        .fab-container { position: fixed; bottom: 2rem; right: 2rem; z-index: 100; }
         .fab-button {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            background-color: var(--gold);
-            color: #000;
-            padding: 1.2rem 2rem;
-            border-radius: 4px; /* Bordes más rectos para un look más serio */
-            font-weight: 700;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 6px 25px rgba(197, 160, 89, 0.3);
-            transition: all 0.4s ease;
-            text-decoration: none;
-            border: 1px solid transparent;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background-color: var(--gold); color: #000; padding: 1rem 1.5rem;
+            border-radius: 4px; font-weight: 700; font-size: 0.85rem; text-transform: uppercase;
+            box-shadow: 0 6px 20px rgba(197, 160, 89, 0.3); transition: all 0.3s ease; cursor: pointer;
+        }
+        .fab-button:hover { transform: translateY(-2px); background-color: #e0c58d; }
+
+        /* ==========================================================
+           PLANTILLA ESTRICTA PARA A4 (EN MILÍMETROS EXACTOS)
+           ========================================================== */
+        #pdf-resume-container {
+            display: none; 
+            width: 100%;
+            background-color: #e5e5e5; 
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 9998;
+            padding: 20px 0;
         }
 
-        .fab-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(197, 160, 89, 0.5);
-            background-color: #E0C58D;
-            border-color: rgba(0,0,0,0.1);
+        #pdf-resume {
+            width: 210mm !important; 
+            height: 296mm !important; 
+            background-color: #FFFFFF !important;
+            color: #000000 !important;
+            padding: 15mm 15mm !important; 
+            box-sizing: border-box !important;
+            margin: 0 auto !important; 
+            overflow: hidden !important; 
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
         }
 
-        /* ESTILOS DE IMPRESIÓN PARA EL PDF (LIMPIO) */
-        @media print {
-            body { background-color: #ffffff; color: #000000; }
-            .fab-container, nav, .btn-no-print { display: none !important; }
-            .cinematic-card { background: #ffffff; border: 1px solid #e5e5e5; box-shadow: none; color: #000000; page-break-inside: avoid; margin-bottom: 1rem;}
-            .text-white, .text-gray-400, .text-gray-300, .text-[#C5A059], h1, h2, h3 { color: #000000 !important; }
-            .bg-[#0a0a0a], header .absolute, footer { background: none !important; border:none;}
-            header { pt-10; min-height: auto;}
-            header .grid { grid-template-columns: 1fr; }
-            header img { max-width: 200px; margin: 0 auto 2rem; border-radius: 50%;}
-            .section-divider { background: #ccc; margin: 2rem 0;}
-            footer {color: #000;}
+        /* Loading Overlay */
+        #loading-overlay {
+            display: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); z-index: 9999;
+            flex-direction: column; justify-content: center; align-items: center;
         }
     </style>
 </head>
 <body>
 
-    <div class="fab-container btn-no-print">
-        <a href="tel:+51981130759" class="fab-button magnetic-btn">
-            <i class="fas fa-phone-alt"></i>
-            <span>Llamar ahora</span>
-        </a>
+    <div id="loading-overlay">
+        <i class="fas fa-circle-notch fa-spin text-4xl text-[#C5A059] mb-4"></i>
+        <p class="text-white tracking-widest font-bold uppercase text-sm mt-2" id="loading-text">Procesando Documento...</p>
     </div>
 
-    <nav class="fixed w-full z-50 top-0 bg-black/60 backdrop-blur-lg border-b border-white/5 transition-all duration-300 btn-no-print">
-        <div class="max-w-[1600px] mx-auto px-8 py-5 flex justify-between items-center">
-            <div class="text-2xl tracking-tight serif-font font-bold text-white">ADRIÁN <span class="text-[#C5A059] font-light italic">VALENTÍN</span></div>
-            <div class="flex items-center gap-8">
-                <a href="tel:+51981130759" class="hidden md:flex items-center gap-2.5 text-sm text-gray-200 hover:text-[#C5A059] transition">
-                    <i class="fas fa-phone-alt text-xs"></i> +51 981 130 759
-                </a>
-                <button onclick="window.print(); return false;" class="px-5 py-2.5 bg-white/5 border border-white/10 text-sm text-[#C5A059] font-semibold tracking-wide hover:bg-[#C5A059] hover:text-black transition flex items-center gap-2 rounded-sm">
-                    <i class="fas fa-file-pdf"></i> DESCARGAR CV
-                </button>
-            </div>
+    <div id="web-view">
+        <div class="fab-container">
+            <a href="tel:+51981130759" class="fab-button magnetic-btn">
+                <i class="fas fa-phone-alt"></i>
+                <span>Llamar ahora</span>
+            </a>
         </div>
-    </nav>
 
-    <header class="relative min-h-screen flex items-center pt-32 pb-20 bg-black">
-        <div class="max-w-[1600px] mx-auto px-8 w-full grid grid-cols-1 lg:grid-cols-5 gap-16 items-center reveal active">
-            
-            <div class="lg:col-span-3 z-10">
-                <p class="text-[#C5A059] tracking-[0.4em] text-xs uppercase font-bold mb-5 flex items-center gap-2">
-                    <span class="w-2 h-2 bg-[#C5A059] rounded-full animate-pulse"></span>
-                    PERFIL PROFESIONAL ARTÍSTICO
-                </p>
-                <h1 class="text-6xl md:text-8xl text-white leading-[0.95] mb-8 serif-font font-extrabold tracking-tighter hover-trigger">
-                    Actor <span class="text-gray-600">&</span><br>Director <span class="italic text-gray-500 font-light">Audiovisual.</span>
-                </h1>
-                <p class="text-xl md:text-2xl text-gray-300 font-light max-w-3xl mb-12 leading-relaxed">
-                    Presencia escénica impecable, dominio absoluto de la narrativa y visión integral del set de rodaje. Representación actoral de alto nivel y dirección creativa para cine, televisión y nuevos medios en Perú.
-                </p>
-                
-                <div class="flex flex-wrap gap-5 btn-no-print">
-                    <a href="mailto:casting@adrianvalentin.com" class="px-10 py-4 bg-white text-black text-sm font-bold tracking-widest uppercase hover:bg-[#C5A059] transition magnetic-btn rounded-sm">
-                        CONTACTAR CASING
-                    </a>
-                    <button onclick="window.print(); return false;" class="px-10 py-4 bg-transparent border-2 border-white/20 text-white text-sm font-bold tracking-widest uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center gap-2.5 rounded-sm">
-                        <i class="fas fa-file-pdf text-base"></i> GENERAR PORTAFOLIO PDF
+        <nav class="fixed w-full z-50 top-0 bg-black/80 backdrop-blur-md border-b border-white/10">
+            <div class="max-w-[1600px] mx-auto px-8 py-5 flex justify-between items-center">
+                <div class="text-2xl tracking-tight serif-font font-bold text-white">ADRIÁN <span class="text-[#C5A059] font-light italic">VALENTÍN</span></div>
+                <div class="flex items-center gap-4">
+                    <button onclick="generarDocumento('pdf');" class="px-5 py-2.5 bg-white/5 border border-white/10 text-xs md:text-sm text-[#C5A059] font-bold tracking-wide hover:bg-[#C5A059] hover:text-black transition flex items-center gap-2 rounded-sm cursor-pointer">
+                        <i class="fas fa-file-pdf"></i> DESCARGAR PDF
+                    </button>
+                    <button onclick="generarDocumento('img');" class="px-5 py-2.5 bg-[#C5A059] text-black text-xs md:text-sm font-bold tracking-wide hover:bg-[#e0c58d] transition flex items-center gap-2 rounded-sm cursor-pointer">
+                        <i class="fas fa-image"></i> DESCARGAR IMAGEN
                     </button>
                 </div>
             </div>
+        </nav>
 
-            <div class="lg:col-span-2 relative group reveal active delay-300 btn-no-print">
-                <div class="absolute inset-0 bg-[#C5A059]/10 rounded-xl blur-2xl opacity-0 group-hover:opacity-100 transition duration-700"></div>
-                <div class="relative overflow-hidden rounded-xl border border-white/10 shadow-2xl shadow-black/50 group-hover:border-[#C5A059]/50 transition duration-500 hover-trigger">
-                    <img src="https://i.ibb.co/rGcQ0p4c/Dise-o-sin-t-tulo.png" alt="Adrián Valentín - Actor & Director" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-700 aspect-[3/4]">
-                    <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
-                    <div class="absolute bottom-6 left-6 flex items-center gap-3">
-                        <i class="fas fa-map-marker-alt text-[#C5A059] text-xl"></i>
-                        <p class="text-2xl text-white serif-font font-semibold">Lima, Perú</p>
+        <header class="relative min-h-screen flex items-center pt-32 pb-20 bg-black">
+            <div class="max-w-[1600px] mx-auto px-8 w-full grid grid-cols-1 lg:grid-cols-5 gap-16 items-center reveal active">
+                <div class="lg:col-span-3 z-10">
+                    <p class="text-[#C5A059] tracking-[0.4em] text-xs uppercase font-bold mb-5 flex items-center gap-2">
+                        <span class="w-2 h-2 bg-[#C5A059] rounded-full animate-pulse"></span>
+                        PERFIL PROFESIONAL ARTÍSTICO
+                    </p>
+                    <h1 class="text-6xl md:text-8xl text-white leading-[0.95] mb-8 serif-font font-extrabold tracking-tighter">
+                        Actor <span class="text-gray-600">&</span><br>Director <span class="italic text-gray-500 font-light">Audiovisual.</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-300 font-light max-w-3xl mb-12 leading-relaxed">
+                        Presencia escénica impecable, dominio absoluto de la narrativa y visión integral del set de rodaje. Representación actoral de alto nivel y dirección creativa para cine, televisión y nuevos medios en Perú.
+                    </p>
+                    <div class="flex flex-wrap gap-5">
+                        <button onclick="generarDocumento('pdf');" class="px-10 py-4 bg-[#C5A059] text-black text-sm font-bold tracking-widest uppercase hover:bg-[#e0c58d] transition flex items-center gap-2.5 rounded-sm cursor-pointer magnetic-btn">
+                            <i class="fas fa-file-pdf text-base"></i> DESCARGAR EN PDF
+                        </button>
+                        <button onclick="generarDocumento('img');" class="px-10 py-4 bg-transparent border-2 border-white/20 text-white text-sm font-bold tracking-widest uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center gap-2.5 rounded-sm cursor-pointer magnetic-btn">
+                            <i class="fas fa-image text-base"></i> DESCARGAR EN JPG
+                        </button>
                     </div>
                 </div>
+
+                <div class="lg:col-span-2 relative group reveal active delay-300">
+                    <div class="relative overflow-hidden rounded-xl border border-white/10 shadow-2xl shadow-black/50 group-hover:border-[#C5A059]/50 transition duration-500">
+                        <img src="https://i.ibb.co/rGcQ0p4c/Dise-o-sin-t-tulo.png" alt="Adrián Valentín" class="w-full h-full object-cover aspect-[3/4]">
+                        <div class="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 flex items-center gap-3">
+                            <i class="fas fa-map-marker-alt text-[#C5A059] text-xl"></i>
+                            <p class="text-2xl text-white serif-font font-semibold">Lima, Perú</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-[1600px] mx-auto px-8 pb-32">
+            <section class="grid md:grid-cols-4 gap-6 relative z-20 reveal activeDelay">
+                <div class="cinematic-card p-8 rounded-sm text-center md:text-left">
+                    <p class="text-[#C5A059] text-xs uppercase tracking-widest font-bold mb-2.5">Nacionalidad</p>
+                    <p class="text-2xl text-white serif-font font-semibold">Peruana</p>
+                </div>
+                <div class="cinematic-card p-8 rounded-sm text-center md:text-left">
+                    <p class="text-[#C5A059] text-xs uppercase tracking-widest font-bold mb-2.5">Jefatura / Dirección</p>
+                    <p class="text-2xl text-white serif-font font-semibold">Marketing & AV</p>
+                </div>
+                <div class="cinematic-card p-8 rounded-sm text-center md:text-left">
+                    <p class="text-[#C5A059] text-xs uppercase tracking-widest font-bold mb-2.5">Formación Académica</p>
+                    <p class="text-2xl text-white serif-font font-semibold">Audiovisual (UTP)</p>
+                </div>
+                <div class="cinematic-card p-8 rounded-sm text-center md:text-left">
+                    <p class="text-[#C5A059] text-xs uppercase tracking-widest font-bold mb-2.5">Locación</p>
+                    <p class="text-2xl text-white serif-font font-semibold">Lima, Perú</p>
+                </div>
+            </section>
+
+            <div class="section-divider reveal"></div>
+
+            <section class="reveal">
+                <div class="flex items-center gap-5 mb-16 pb-6 border-b border-white/5">
+                    <h2 class="text-5xl md:text-6xl text-white serif-font font-bold uppercase tracking-tight">Frente a Cámara</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="cinematic-card p-12 rounded-sm">
+                        <div class="flex items-center gap-4 mb-8">
+                            <i class="fas fa-user-tie text-4xl text-[#C5A059]"></i>
+                            <h3 class="text-3xl text-white serif-font mb-0 italic font-semibold">Actuación</h3>
+                        </div>
+                        <ul class="space-y-8 text-gray-300 font-light text-lg">
+                            <li><strong class="text-white block text-sm uppercase font-bold mb-1.5">Registro Actoral Completo</strong> Formación en artes escénicas. Versatilidad para roles de ficción, drama y comedia.</li>
+                            <li><strong class="text-white block text-sm uppercase font-bold mb-1.5">Improvisación</strong> Dominio del freestyle y la agilidad verbal, garantizando naturalidad en los diálogos.</li>
+                            <li><strong class="text-white block text-sm uppercase font-bold mb-1.5">Conducción Profesional</strong> Experiencia masiva ideal para teleseries o documentales.</li>
+                        </ul>
+                    </div>
+                    <div class="cinematic-card p-12 rounded-sm">
+                        <div class="flex items-center gap-4 mb-8">
+                            <i class="fas fa-microphone-alt text-4xl text-[#C5A059]"></i>
+                            <h3 class="text-3xl text-white serif-font mb-0 italic font-semibold">Voz & Identidad</h3>
+                        </div>
+                        <ul class="space-y-8 text-gray-300 font-light text-lg">
+                            <li><strong class="text-white block text-sm uppercase font-bold mb-1.5">Doblaje y Locución</strong> Dominio técnico de modulación y proyección vocal.</li>
+                            <li><strong class="text-white block text-sm uppercase font-bold mb-1.5">Desarrollo de Personajes</strong> Capacidad probada para crear alter-egos complejos (ValmaReaper).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section-divider reveal"></div>
+
+            <section class="reveal">
+                <div class="flex items-center gap-5 mb-16 pb-6 border-b border-white/5">
+                    <h2 class="text-5xl md:text-6xl text-white serif-font font-bold uppercase tracking-tight">Detrás de Cámara</h2>
+                </div>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="cinematic-card p-12 rounded-sm">
+                        <div class="flex items-center gap-4 mb-8">
+                            <i class="fas fa-video text-4xl text-[#C5A059]"></i>
+                            <h3 class="text-3xl text-white serif-font mb-0 italic font-semibold">Dirección & Producción</h3>
+                        </div>
+                        <ul class="space-y-8 text-gray-300 font-light text-lg">
+                            <li><strong class="text-white block text-sm uppercase font-bold mb-1.5">Visión Integral</strong> Comprensión absoluta de la dirección de fotografía, montaje y sonido.</li>
+                            <li><strong class="text-white block text-sm uppercase font-bold mb-1.5">Marketing & AV</strong> Experiencia consolidada como Head of Marketing para empresas, gestionando estrategias visuales y de producto de alto nivel.</li>
+                        </ul>
+                    </div>
+                    <div class="cinematic-card p-12 rounded-sm">
+                        <div class="flex items-center gap-4 mb-8">
+                            <i class="fas fa-pen-nib text-4xl text-[#C5A059]"></i>
+                            <h3 class="text-3xl text-white serif-font mb-0 italic font-semibold">Guion & Composición</h3>
+                        </div>
+                        <ul class="space-y-8 text-gray-300 font-light text-lg">
+                            <li><strong class="text-white block text-sm uppercase font-bold mb-1.5">Autor Literario</strong> Escritor de la novela de ficción <em>"El Heraldo de Valmareaper"</em>.</li>
+                            <li><strong class="text-white block text-sm uppercase font-bold mb-1.5">Producción Musical & Ghostwriting</strong> Amplia experiencia en producción musical y como escritor fantasma para diversos artistas de la industria.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bg-black border-t border-white/5 pt-24 pb-12">
+            <div class="max-w-[1600px] mx-auto px-8 text-center reveal">
+                <h2 class="text-5xl md:text-7xl text-white serif-font font-bold mb-10 tracking-tight">Trabajemos Juntos</h2>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-10 mb-20">
+                    <a href="tel:+51981130759" class="text-2xl md:text-4xl text-gray-200 hover:text-white transition flex items-center gap-4 font-light">
+                        <i class="fas fa-phone-alt text-[#C5A059] text-xl"></i> +51 981 130 759
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <div id="pdf-resume-container">
+        <div id="pdf-resume">
+            
+            <header class="border-b-[3px] border-black pb-4 mb-5 flex justify-between items-center">
+                <div>
+                    <h1 class="text-4xl font-extrabold uppercase tracking-tight text-black serif-font leading-none m-0 p-0">ADRIÁN VALENTÍN</h1>
+                    <p class="text-sm font-bold text-gray-800 tracking-[0.2em] uppercase mt-2">Actor & Director Audiovisual</p>
+                    <div class="flex gap-5 mt-4 text-xs text-black font-semibold">
+                        <span class="flex items-center gap-1.5"><i class="fas fa-phone-alt"></i> +51 981 130 759</span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-map-marker-alt"></i> Lima, Perú</span>
+                        <span class="flex items-center gap-1.5"><i class="fas fa-envelope"></i> casting@adrianvalentin.com</span>
+                    </div>
+                </div>
+                <img src="https://i.ibb.co/rGcQ0p4c/Dise-o-sin-t-tulo.png" class="w-28 h-28 rounded-full object-cover border-2 border-gray-800 shrink-0">
+            </header>
+
+            <div class="flex gap-8">
+                
+                <div class="w-[35%] flex flex-col gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold uppercase border-b-2 border-black pb-1 mb-2.5">Ficha Técnica</h2>
+                        <ul class="text-xs space-y-1.5 text-black leading-snug">
+                            <li><strong>Nacionalidad:</strong> Peruana</li>
+                            <li><strong>Residencia:</strong> Lima, Perú</li>
+                            <li><strong>Disponibilidad:</strong> Nacional / Int.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="text-sm font-bold uppercase border-b-2 border-black pb-1 mb-2.5">Formación</h2>
+                        <ul class="text-xs space-y-2 text-black leading-snug">
+                            <li><strong>Comunicación Audiovisual</strong><br>Universidad Tecnológica del Perú (UTP)</li>
+                            <li><strong>Artes Escénicas</strong><br>Estudios en Actuación y Expresión.</li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h2 class="text-sm font-bold uppercase border-b-2 border-black pb-1 mb-2.5">Habilidades Clave</h2>
+                        <ul class="text-xs space-y-1.5 text-black list-disc pl-4 leading-snug font-medium">
+                            <li>Actuación para cámara</li>
+                            <li>Improvisación (Freestyle)</li>
+                            <li>Conducción y Locución</li>
+                            <li>Dirección Audiovisual</li>
+                            <li>Guion y Narrativa</li>
+                            <li>Producción Musical</li>
+                            <li>Estrategia de Marketing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="w-[65%] flex flex-col gap-6">
+                    <div>
+                        <h2 class="text-sm font-bold uppercase border-b-2 border-black pb-1 mb-2">Perfil Profesional</h2>
+                        <p class="text-xs text-justify text-black leading-relaxed font-medium">
+                            Artista multidisciplinario y comunicador audiovisual. Combina una sólida presencia actoral frente a cámara con una profunda experiencia técnica en dirección audiovisual, producción y marketing. Versatilidad dramática, improvisación vocal y conocimiento integral del lenguaje cinematográfico y literario.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h2 class="text-sm font-bold uppercase border-b-2 border-black pb-1 mb-3">Desempeño Frente a Cámara</h2>
+                        <div class="mb-3">
+                            <h3 class="text-xs font-bold text-black uppercase mb-1">Actuación & Presentación</h3>
+                            <p class="text-xs text-black leading-relaxed">
+                                • <strong>Registro Actoral:</strong> Versatilidad para roles dramáticos y de ficción con rápida adaptación.<br>
+                                • <strong>Improvisación:</strong> Dominio verbal y freestyle, aportando agilidad mental y retención de guiones.<br>
+                                • <strong>Conducción:</strong> Amplia experiencia desarrollando audiencias masivas.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-black uppercase mb-1">Voz & Identidad</h3>
+                            <p class="text-xs text-black leading-relaxed">
+                                • <strong>Expresión Vocal:</strong> Dominio de modulación y dicción para doblaje y locución.<br>
+                                • <strong>Creación de Personajes:</strong> Desarrollo de identidades y alter-egos (ej. ValmaReaper).
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-sm font-bold uppercase border-b-2 border-black pb-1 mb-3">Realización & Producción</h2>
+                        <div class="mb-3">
+                            <h3 class="text-xs font-bold text-black uppercase mb-1">Dirección & Marketing</h3>
+                            <p class="text-xs text-black leading-relaxed">
+                                • <strong>Visión Integral:</strong> Entendimiento absoluto de fotografía, montaje y sonido.<br>
+                                • <strong>Head of Marketing:</strong> Liderazgo en el desarrollo de estrategias y piezas audiovisuales.
+                            </p>
+                        </div>
+                        <div>
+                            <h3 class="text-xs font-bold text-black uppercase mb-1">Guion, Literatura & Música</h3>
+                            <p class="text-xs text-black leading-relaxed">
+                                • <strong>Autor Publicado:</strong> Creador de la novela de ficción <em>"El Heraldo de Valmareaper"</em>.<br>
+                                • <strong>Ghostwriting y Producción:</strong> Amplia experiencia en composición musical y literaria.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
-    </header>
-
-    <main class="max-w-[1600px] mx-auto px-8 pb-32">
-
-        <section class="grid md:grid-cols-4 gap-6 relative z-20 reveal activeDelay">
-            <div class="cinematic-card p-8 rounded-sm hover-trigger">
-                <p class="text-[#C5A059] text-xs uppercase tracking-widest font-bold mb-2.5">Nacionalidad</p>
-                <p class="text-2xl text-white serif-font font-semibold">Peruana</p>
-            </div>
-            <div class="cinematic-card p-8 rounded-sm hover-trigger">
-                <p class="text-[#C5A059] text-xs uppercase tracking-widest font-bold mb-2.5">Base Operativa</p>
-                <p class="text-2xl text-white serif-font font-semibold">Lima, Perú</p>
-            </div>
-            <div class="cinematic-card p-8 rounded-sm hover-trigger">
-                <p class="text-[#C5A059] text-xs uppercase tracking-widest font-bold mb-2.5">Formación Académica</p>
-                <p class="text-2xl text-white serif-font font-semibold">Audiovisual (UTP)</p>
-            </div>
-            <div class="cinematic-card p-8 rounded-sm hover-trigger">
-                <p class="text-[#C5A059] text-xs uppercase tracking-widest font-bold mb-2.5">Idiomas / Disponibilidad</p>
-                <p class="text-2xl text-white serif-font font-semibold">Español / Int.</p>
-            </div>
-        </section>
-
-        <div class="section-divider reveal"></div>
-
-        <section class="reveal">
-            <div class="flex items-center gap-5 mb-16 pb-6 border-b border-white/5">
-                <h2 class="text-5xl md:text-6xl text-white serif-font font-bold uppercase tracking-tight">Frente a Cámara <span class="text-gray-700">/ ON-CAMERA</span></h2>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="cinematic-card p-12 rounded-sm">
-                    <div class="flex items-center gap-4 mb-8">
-                        <i class="fas fa-user-tie text-4xl text-[#C5A059]"></i>
-                        <h3 class="text-3xl text-white serif-font mb-0 italic font-semibold">Actuación & Performance</h3>
-                    </div>
-                    <ul class="space-y-8 text-gray-300 font-light text-lg leading-relaxed">
-                        <li>
-                            <strong class="text-white block text-sm uppercase tracking-wider font-bold mb-1.5">Registro Actoral Completo</strong>
-                            Formación sólida en artes escénicas. Demuestra una versatilidad excepcional para abordar roles de ficción, drama y comedia, con una rápida adaptabilidad a las indicaciones de dirección en set.
-                        </li>
-                        <li>
-                            <strong class="text-white block text-sm uppercase tracking-wider font-bold mb-1.5">Manejo de la Improvisación</strong>
-                            Dominio avanzado del freestyle y la agilidad verbal, lo que garantiza una naturalidad orgánica en la construcción de diálogos y una excelente capacidad de retención de guiones técnicos.
-                        </li>
-                        <li>
-                            <strong class="text-white block text-sm uppercase tracking-wider font-bold mb-1.5">Conducción & Hosting Profesional</strong>
-                            Más de una década conectando de manera efectiva con audiencias masivas en diversos formatos, ideal para teleseries, realities o presentación de documentales.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="cinematic-card p-12 rounded-sm">
-                    <div class="flex items-center gap-4 mb-8">
-                        <i class="fas fa-microphone-alt text-4xl text-[#C5A059]"></i>
-                        <h3 class="text-3xl text-white serif-font mb-0 italic font-semibold">Interpretación Vocal</h3>
-                    </div>
-                    <ul class="space-y-8 text-gray-300 font-light text-lg leading-relaxed">
-                        <li>
-                            <strong class="text-white block text-sm uppercase tracking-wider font-bold mb-1.5">Doblaje y Locución Comercial</strong>
-                            Dominio técnico de la modulación, dicción y proyección vocal, respaldado por una sólida carrera paralela como intérprete y compositor musical.
-                        </li>
-                        <li>
-                            <strong class="text-white block text-sm uppercase tracking-wider font-bold mb-1.5">Desarrollo de Identidades Vocales</strong>
-                            Capacidad probada para crear personajes complejos y alter-egos musicales (ValmaReaper), demostrando un manejo profundo y matizado de la psicología del personaje a través de la voz.
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <div class="section-divider reveal"></div>
-
-        <section class="reveal">
-            <div class="flex items-center gap-5 mb-16 pb-6 border-b border-white/5">
-                <h2 class="text-5xl md:text-6xl text-white serif-font font-bold uppercase tracking-tight">Detrás de Cámara <span class="text-gray-700">/ BEHIND-THE-LENS</span></h2>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="cinematic-card p-12 rounded-sm">
-                    <div class="flex items-center gap-4 mb-8">
-                        <i class="fas fa-video text-4xl text-[#C5A059]"></i>
-                        <h3 class="text-3xl text-white serif-font mb-0 italic font-semibold">Dirección & Realización</h3>
-                    </div>
-                    <ul class="space-y-8 text-gray-300 font-light text-lg leading-relaxed">
-                        <li>
-                            <strong class="text-white block text-sm uppercase tracking-wider font-bold mb-1.5">Visión Integral del Set</strong>
-                            Titulado en Comunicación Audiovisual. Posee una comprensión absoluta de las necesidades técnicas del director de fotografía, montaje y sonido, optimizando drásticamente los tiempos de rodaje.
-                        </li>
-                        <li>
-                            <strong class="text-white block text-sm uppercase tracking-wider font-bold mb-1.5">Producción Ejecutiva de Campañas</strong>
-                            Liderazgo demostrado en el desarrollo de piezas audiovisuales de alto impacto y estrategias visuales CGI/3D para la industria privada, operando bajo estándares de calidad cinematográfica.
-                        </li>
-                    </ul>
-                </div>
-
-                <div class="cinematic-card p-12 rounded-sm">
-                    <div class="flex items-center gap-4 mb-8">
-                        <i class="fas fa-pen-nib text-4xl text-[#C5A059]"></i>
-                        <h3 class="text-3xl text-white serif-font mb-0 italic font-semibold">Guion & Narrativa</h3>
-                    </div>
-                    <ul class="space-y-8 text-gray-300 font-light text-lg leading-relaxed">
-                        <li>
-                            <strong class="text-white block text-sm uppercase tracking-wider font-bold mb-1.5">Autoría Literaria Publicada</strong>
-                            Escritor de la novela <em>"El Heraldo de Valmareaper"</em>. Entendimiento estructural profundo del viaje del héroe, el arco dramático y los conflictos morales de los personajes.
-                        </li>
-                        <li>
-                            <strong class="text-white block text-sm uppercase tracking-wider font-bold mb-1.5">Análisis Técnico de Texto</strong>
-                            Capacidad experta para desglosar guiones literarios y técnicos, aportando un gran valor estratégico en las mesas de lectura y en la construcción psicológica de las escenas.
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-black border-t border-white/5 pt-24 pb-12">
-        <div class="max-w-[1600px] mx-auto px-8 text-center reveal">
-            <p class="text-[#C5A059] text-xs uppercase tracking-[0.4em] font-bold mb-5 flex items-center justify-center gap-2">
-                <span class="w-2 h-2 bg-[#C5A059] rounded-fullanimate-pulse"></span>
-                REPRESENTACIÓN & CASTING LIMA
-            </p>
-            <h2 class="text-5xl md:text-7xl text-white serif-font font-bold mb-10 tracking-tight hover-trigger">Hagamos Cine Juntos</h2>
-            
-            <div class="flex flex-col md:flex-row justify-center items-center gap-10 mb-20">
-                <a href="tel:+51981130759" class="text-2xl md:text-4xl text-gray-200 hover:text-white transition flex items-center gap-4 font-light magnetic-btn">
-                    <i class="fas fa-phone-alt text-[#C5A059] text-xl"></i> +51 981 130 759
-                </a>
-                <span class="hidden md:block text-gray-800 text-3xl font-thin">|</span>
-                <a href="mailto:casting@adrianvalentin.com" class="text-2xl md:text-4xl text-gray-200 hover:text-white transition flex items-center gap-4 font-light magnetic-btn">
-                    <i class="fas fa-envelope text-[#C5A059] text-xl"></i> casting@adrianvalentin.com
-                </a>
-            </div>
-
-            <div class="flex justify-center mb-24 btn-no-print">
-                <button onclick="window.print(); return false;" class="px-10 py-4 border-2 border-gray-700 text-gray-400 text-sm font-bold tracking-widest uppercase hover:border-[#C5A059] hover:text-[#C5A059] transition flex items-center gap-2.5 rounded-sm">
-                    <i class="fas fa-print text-base"></i> IMPRIMIR DOCUMENTO PDF DE TRABAJO
-                </button>
-            </div>
-
-            <div class="text-gray-700 text-xs tracking-[0.3em] uppercase font-mono font-light">
-                &copy; 2026 Adrián Valentín. Portafolio Profesional para la Industria Audiovisual Peruana e Internacional.
-            </div>
-        </div>
-    </footer>
+    </div>
 
     <script>
-        // --- EFECTO REVEAL AL HACER SCROLL ---
+        // --- LÓGICA DE GENERACIÓN MULTIFORMATO (PDF 1 HOJA / IMAGEN JPG) ---
+        function generarDocumento(tipo) {
+            const overlay = document.getElementById('loading-overlay');
+            const loadingText = document.getElementById('loading-text');
+            
+            loadingText.innerText = tipo === 'pdf' ? 'GENERANDO PDF (1 HOJA)...' : 'GENERANDO IMAGEN ALTA CALIDAD...';
+            overlay.style.display = 'flex';
+            
+            const webView = document.getElementById('web-view');
+            const pdfContainer = document.getElementById('pdf-resume-container');
+            const elementToPrint = document.getElementById('pdf-resume');
+            
+            webView.style.display = 'none';
+            pdfContainer.style.display = 'flex';
+
+            setTimeout(() => {
+                if(tipo === 'pdf') {
+                    // Exportar a PDF 
+                    const opt = {
+                        margin:       0,
+                        filename:     'Adrian_Valentin_CV_Actor_Director.pdf',
+                        image:        { type: 'jpeg', quality: 1 },
+                        html2canvas:  { 
+                            scale: 2, 
+                            useCORS: true, 
+                            backgroundColor: '#ffffff'
+                        },
+                        jsPDF: { 
+                            unit: 'mm',
+                            format: 'a4', 
+                            orientation: 'portrait' 
+                        }
+                    };
+
+                    html2pdf().set(opt).from(elementToPrint).save().then(() => {
+                        restaurarVista();
+                    }).catch(err => {
+                        console.error(err);
+                        restaurarVista();
+                        alert("Ocurrió un error al generar PDF.");
+                    });
+                } else {
+                    // Exportar a Imagen JPG correcta usando html2canvas directamente
+                    html2canvas(elementToPrint, {
+                        scale: 3, // Máxima nitidez para el JPG
+                        useCORS: true,
+                        backgroundColor: '#ffffff'
+                    }).then(canvas => {
+                        const imgData = canvas.toDataURL('image/jpeg', 1.0);
+                        const link = document.createElement('a');
+                        link.download = 'Adrian_Valentin_CV_Actor_Director.jpg';
+                        link.href = imgData;
+                        link.click();
+                        restaurarVista();
+                    }).catch(err => {
+                        console.error(err);
+                        restaurarVista();
+                        alert("Ocurrió un error al generar la imagen.");
+                    });
+                }
+            }, 500); 
+        }
+
+        function restaurarVista() {
+            document.getElementById('pdf-resume-container').style.display = 'none';
+            document.getElementById('web-view').style.display = 'block';
+            document.getElementById('loading-overlay').style.display = 'none';
+        }
+
+        // --- EFECTO REVEAL DE LA WEB ---
         function reveal() {
             var reveals = document.querySelectorAll('.reveal');
             for (var i = 0; i < reveals.length; i++) {
                 var windowHeight = window.innerHeight;
                 var elementTop = reveals[i].getBoundingClientRect().top;
-                var elementVisible = 80; // Trigger un poco antes para fluidez
+                var elementVisible = 50;
                 if (elementTop < windowHeight - elementVisible) {
                     reveals[i].classList.add('active');
                 }
             }
         }
         window.addEventListener('scroll', reveal);
-        // Trigger inicial en carga
-        document.addEventListener('DOMContentLoaded', () => {
-            setTimeout(reveal, 200);
-        });
+        document.addEventListener('DOMContentLoaded', () => { setTimeout(reveal, 200); });
 
-        // --- EFECTO MAGNÉTICO EN BOTONES PREMIUM ---
+        // --- EFECTO MAGNÉTICO BOTONES WEB ---
         document.querySelectorAll('.magnetic-btn').forEach(btn => {
             btn.addEventListener('mousemove', (e) => {
                 const rect = btn.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;
-                // Mueve un 15% del desplazamiento del ratón para un efecto suave
                 btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px)`;
             });
             btn.addEventListener('mouseleave', () => {
                 btn.style.transform = 'translate(0px, 0px)';
             });
-        });
-
-        // --- EFECTO DE RESALTADO GLOBAL (Cursor Hover) ---
-        // Aumenta la opacidad global cuando se pasa el ratón por elementos clave
-        document.querySelectorAll('.hover-trigger, a, button, .cinematic-card').forEach(item => {
-            item.addEventListener('mouseenter', () => document.body.classList.add('global-hover'));
-            item.addEventListener('mouseleave', () => document.body.classList.remove('global-hover'));
         });
     </script>
 </body>
